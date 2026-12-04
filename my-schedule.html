@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الجدول الدراسي</title>
+  <link rel="stylesheet" href="my-schedule.css">
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h2>الجدول الدراسي الأسبوعي</h2>
+    <span class="badge" id="courseCount">6 مواد مسجلة</span>
+  </div>
+
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+         <th>اليوم</th>
+        <th>الفترات</th>
+        <th>المقرر</th>
+        <th>القائم بالتدريس</th>
+        <th>رقم المجموعه</th>
+        <th>المكان</th>
+        <th>إجراء</th>
+      </tr>
+    </thead>
+    <tbody id="scheduleBody">
+      <tr>
+        <td>الاثنين</td>
+        <td>10:00 - 12:00 </td>
+        <td>تراسل البيانات </td>
+        <td>د.محمود الخولي أ.د.الاء عبدالعزيز</td>
+        <td>1</td>
+        <td>مدرج 1</td>
+        <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+      </tr>
+      <tr>
+        <td>الثلاثاء</td>
+        <td>8:00 - 10:00 </td>
+        <td>هياكل البيانات</td>
+        <td>أ.د. سلوي عثمان</td>
+        <td>1</td>
+        <td>مدرج17ب</td>
+        <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+      </tr>
+      <tr>
+        <td>الثلاثاء</td>
+        <td>10:00 - 12:00 </td>
+        <td>تصميم منطقي</td>
+        <td>أ.د.سهي أحمد</td>
+        <td>1</td>
+        <td>مدرج 2</td>
+        <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+      </tr>
+       <tr>
+        <td>الثلاثاء</td>
+        <td>14:00 - 16:00 </td>
+        <td>تحليل وتصميم نظم المعلومات-1</td>
+        <td>أ.د. مي محمود د. صفاء عزام </td>
+         <td>1</td>  
+         <td>مدرج17ب</td>
+       
+       
+      <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+      </tr>
+        <tr>
+            <td>الأربعاء</td>
+            <td>10:00 - 12:00 </td>
+            <td>نظم قواعد البيانات -1</td>
+            <td>أ.د. مني نصر</td>
+            <td>1</td>
+            <td>مدرج17ب</td>
+            <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+        </tr>
+        <tr>
+            <td>الخميس</td>
+            <td>10:00 - 12:00 </td>
+            <td>هندسه البرمجيات-2</td>
+            <td>أ.د. سلوى عثمان</td>
+            <td>1</td>
+            <td>مدرج17ب</td>
+            <td><button class="drop-btn" onclick="dropCourse(this)">سحب المادة</button></td>
+        </tr>
+    </tbody>
+  </table>
+
+  <div id="emptyMsg" class="empty-msg">لا توجد مواد مسجلة في جدولك حالياً.</div>
+</div>
+
+<script src="my-schedule.js"></script>
+</body>
+</html>
