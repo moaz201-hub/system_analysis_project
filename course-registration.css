@@ -1,0 +1,413 @@
+/* ========== THEME TOKENS ========== */
+:root {
+  --bg: #080d1a;
+  --surface: #0f1626;
+  --surface-2: #151d30;
+  --border: #1f2940;
+  --text: #e8edf7;
+  --muted: #8b97b0;
+  --primary: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, .16);
+  --green-soft: #0f4a3d;
+  --green-text: #6ee7c8;
+  --alert-bg: #0c3a4f;
+  --alert-border: #38bdf8;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  --sidebar-w: 240px;
+  --radius: 12px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --border: #dde3ef;
+  --text: #121a2c;
+  --muted: #5d6a85;
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, .10);
+  --green-soft: #d9f5ec;
+  --green-text: #0b6b55;
+  --alert-bg: #e0f2fe;
+  --alert-border: #0284c7;
+  --shadow: 0 8px 24px rgba(20, 30, 60, .08);
+  color-scheme: light;
+}
+
+/* ========== BASE ========== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .25s, color .25s;
+}
+small { display: block; color: var(--muted); font-size: 12px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ========== LAYOUT ========== */
+.app { display: flex; min-height: 100vh; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.content { flex: 1; padding: 20px 24px; }
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px 14px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  transition: background .25s, transform .25s;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px; }
+.brand strong { font-size: 16px; }
+.brand-logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--primary); color: #fff;
+}
+
+.role-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 4px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.role-switch button {
+  border: 0; background: transparent; padding: 8px;
+  border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted);
+}
+.role-switch button.active { background: var(--surface); color: var(--primary); }
+
+.menu { display: flex; flex-direction: column; gap: 4px; }
+.menu a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  transition: background .15s, color .15s;
+}
+.menu a:hover { background: var(--surface-2); color: var(--text); }
+.menu a.active { background: var(--primary-soft); color: var(--primary); }
+.ico { width: 20px; text-align: center; }
+
+.advisor-card {
+  margin-top: auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--green-soft); color: var(--green-text);
+  font-size: 13px;
+}
+.advisor-card small { color: inherit; opacity: .85; }
+
+/* ========== TOP NAV ========== */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 14px;
+  height: 64px; padding: 0 24px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: background .25s;
+}
+.page-title { margin: 0; font-size: 22px; font-weight: 700; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.search {
+  display: flex; align-items: center; gap: 8px;
+  width: 240px; padding: 0 12px; height: 38px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--muted);
+}
+.search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--text); font: inherit; font-size: 13px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 38px; height: 38px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  transition: background .15s, border-color .15s;
+}
+.icon-btn:hover { background: var(--surface-2); border-color: var(--primary); }
+.badge {
+  position: absolute; top: -6px; right: -6px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 600; color: #fff;
+  background: #ef4444; border-radius: 999px;
+}
+
+/* theme button: show sun in dark mode, moon in light mode */
+#themeToggle svg { transition: transform .35s; }
+#themeToggle:active svg { transform: rotate(90deg) scale(.85); }
+.icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
+
+.user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 10px; height: 42px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+}
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 600;
+  background: var(--primary-soft); color: var(--primary);
+}
+.user-info { text-align: left; line-height: 1.2; }
+.user-info strong { font-size: 13px; font-weight: 500; }
+
+.menu-toggle { display: none; }
+
+/* ========== CONTENT HELPERS ========== */
+.alert {
+  padding: 14px 18px; border-radius: var(--radius);
+  background: var(--alert-bg); border-left: 3px solid var(--alert-border);
+  font-size: 14px;
+}
+.footer {
+  padding: 14px 24px; text-align: center;
+  font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.overlay { display: none; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed; z-index: 40; left: 0; top: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .overlay.show { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .5); }
+  .menu-toggle { display: grid; }
+  .search { width: 160px; }
+  .user-info { display: none; }
+}
+@media (max-width: 560px) {
+  .search { display: none; }
+  .topbar { padding: 0 14px; }
+  .content { padding: 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ========== REGISTRATION OVERVIEW ========== */
+
+.registration-overview {
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========== REGISTRATION STATISTICS ========== */
+
+.registration-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card h3 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-card h3 small {
+  display: inline;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========== AVAILABLE COURSES ========== */
+
+.available-courses {
+  margin-top: 28px;
+}
+
+.courses-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.courses-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.courses-table th {
+  padding: 16px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.courses-table td {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.courses-table tbody tr {
+  transition: background .15s;
+}
+
+.courses-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+/* ========== COURSE STATUS ========== */
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.eligible {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.status.not-eligible {
+  background: rgba(239, 68, 68, .12);
+  color: #ef4444;
+}
+
+/* ========== REGISTER BUTTON ========== */
+
+.register-btn {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .2s, opacity .2s;
+}
+
+.register-btn:hover {
+  opacity: .85;
+}
+
+.register-btn:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+/* ========== ENROLLMENT MESSAGE ========== */
+
+.enrollment-message {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+}
+
+.enrollment-message h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.enrollment-message p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.enrollment-message[hidden] {
+  display: none;
+}
+
+/* ========== REGISTRATION RESPONSIVE ========== */
+
+@media (max-width: 900px) {
+  .registration-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .registration-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .courses-table th,
+  .courses-table td {
+    padding: 12px;
+  }
+}
