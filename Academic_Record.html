@@ -33,9 +33,9 @@
 
       <nav class="menu" aria-label="Main">
         <a href="courses.html"><span class="ico">📖</span> Courses</a>
-        <a href="registration.html" class="active" aria-current="page"><span class="ico">📝</span> Registration</a>
+        <a href="registration.html"><span class="ico">📝</span> Registration</a>
         <a href="schedule.html"><span class="ico">📅</span> My Schedule</a>
-        <a href="Academic_Record.html"><span class="ico">📋</span> Academic Record</a>
+        <a href="Academic_Record.html" class="active" aria-current="page"><span class="ico">📋</span> Academic Record</a>
         <a href="profile.html"><span class="ico">👤</span> Profile</a>
       </nav>
 
@@ -78,10 +78,49 @@
         </div>
       </header>
 
-      <!-- PAGE CONTENT GOES HERE -->
+      <!-- PAGE CONTENT -->
       <main class="content">
         <div class="alert">Fall 2026 early registration is open until Thursday, September 18 at 11:59 PM.</div>
-        <!-- your cards / table -->
+
+        <!-- Summary -->
+        <div class="cards">
+          <div class="card">
+            <h3>Cumulative GPA</h3>
+            <div class="number" id="gpa">0</div>
+          </div>
+          <div class="card">
+            <h3>Earned Credits</h3>
+            <div class="number" id="earned">0</div>
+          </div>
+          <div class="card">
+            <h3>Registered This Term</h3>
+            <div class="number" id="registered">0</div>
+          </div>
+          <div class="card">
+            <h3>Remaining Credits</h3>
+            <div class="number" id="remaining">0</div>
+          </div>
+        </div>
+
+        <!-- Current courses -->
+        <div class="box">
+          <div class="box-head"><h2>Current Courses</h2></div>
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Course</th><th>Credits</th></tr>
+            </thead>
+            <tbody id="currentBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Grade history -->
+        <div class="box">
+          <div class="box-head">
+            <h2>Grade History</h2>
+            <select id="termFilter"></select>
+          </div>
+          <div id="history"></div>
+        </div>
       </main>
 
       <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
@@ -90,5 +129,6 @@
 
   <div class="overlay" id="overlay"></div>
   <script src="theme.js"></script>
+  <script src="Academic_Record.js"></script>
 </body>
 </html>
